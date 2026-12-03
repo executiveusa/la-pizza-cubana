@@ -27,7 +27,8 @@
 :root{--cream:#F5EDD8;--cream-dark:#EAD9B8;--paprika:#C0392B;--paprika-dark:#922B21;--charcoal:#1A1209;--tobacco:#2C1A0E;--ochre:#C97A2A;--ochre-light:#E8A84C;--ash:#7A6550;--warm-white:#FDF8F0;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{background:var(--cream);color:var(--charcoal);font-family:'Libre Baskerville',Georgia,serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+html,body{overflow-x:clip;}
+body{background:var(--cream);color:var(--charcoal);font-family:'Libre Baskerville',Georgia,serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
 
 /* LANG BAR */
 .lang-bar{position:fixed;top:0;left:0;right:0;z-index:700;display:flex;justify-content:flex-end;padding:12px 44px;background:linear-gradient(to bottom,rgba(20,12,4,.9),transparent);}
