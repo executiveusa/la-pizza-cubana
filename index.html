@@ -557,9 +557,25 @@ document.querySelectorAll('.r-up,.r-left,.r-right,.r-scale').forEach(el=>obs.obs
 // STICKY NAV
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('stuck',window.scrollY>80);});
 
-// LANGUAGE TOGGLE
+// LANGUAGE TOGGLE (+ ?lang=es|en cross-portfolio sync)
 let en=false;
-function tl(){en=!en;document.body.className=en?'lang-en':'lang-es';document.getElementById('ll').textContent=en?'Español':'English';document.documentElement.lang=en?'en':'es';}
+function applyLang(code){
+  en=(code==='en');
+  document.body.className=en?'lang-en':'lang-es';
+  const ll=document.getElementById('ll');
+  if(ll)ll.textContent=en?'Español':'English';
+  document.documentElement.lang=en?'en':'es';
+  try{localStorage.setItem('lpc-lang',en?'en':'es');}catch(e){}
+}
+function tl(){applyLang(en?'es':'en');}
+(function(){
+  try{
+    const p=new URLSearchParams(window.location.search).get('lang');
+    const saved=localStorage.getItem('lpc-lang');
+    if(p==='en'||p==='es')applyLang(p);
+    else if(saved==='en'||saved==='es')applyLang(saved);
+  }catch(e){}
+})();
 
 // SMOOTH SCROLL
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
