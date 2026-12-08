@@ -521,15 +521,26 @@ document.querySelectorAll('.r-up').forEach(el=>obs.observe(el));
 // STICKY NAV
 window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('stuck',window.scrollY>80);});
 
-// LANGUAGE TOGGLE
+// LANGUAGE TOGGLE (+ ?lang=es|en cross-portfolio sync)
 let en=false;
 function tl(){en=!en;applyLang(en?'en':'es');}
 function setLang(code){en=(code==='en');applyLang(code);}
 function applyLang(code){
-  document.body.className=code==='en'?'lang-en':'lang-es';
-  document.getElementById('ll').textContent=code==='en'?'Español':'English';
-  document.documentElement.lang=code;
+  en=(code==='en');
+  document.body.className=en?'lang-en':'lang-es';
+  const ll=document.getElementById('ll');
+  if(ll)ll.textContent=en?'Español':'English';
+  document.documentElement.lang=en?'en':'es';
+  try{localStorage.setItem('lpc-lang',en?'en':'es');}catch(e){}
 }
+(function(){
+  try{
+    const p=new URLSearchParams(window.location.search).get('lang');
+    const saved=localStorage.getItem('lpc-lang');
+    if(p==='en'||p==='es')applyLang(p);
+    else if(saved==='en'||saved==='es')applyLang(saved);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
